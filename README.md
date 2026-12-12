@@ -24,6 +24,8 @@ Comments are public. The form asks how you want to be credited: by name, by orga
   **Suggest an edit** link that fills in the page for you. Labelled `site:correction`.
 - **Report a site problem:** a broken link, an accessibility barrier or a page that doesn't work. Labelled `site:issue`.
 - **Propose a change to the hub:** a new guide, pattern, directory rule or sandbox fixture. Labelled `proposal`.
+- **Add your work to the showcase:** something you built on Canadian open finance, or a pilot or demo, for the
+  [showcase](https://open-finance.ca/community/showcase/). Labelled `showcase`. Free, with no paid placement.
 
 Each fact on a listing needs a public source. Listings are free, with no paid placement or ranking.
 
