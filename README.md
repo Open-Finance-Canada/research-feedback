@@ -1,8 +1,11 @@
 # Research feedback
 
-Public comments on the research published at [open-finance.ca/research](https://open-finance.ca/research/).
+Public feedback on [open-finance.ca](https://open-finance.ca/): comments on the
+[research](https://open-finance.ca/research/), and requests and corrections for the rest of the site.
 
-This repository holds comments only. The research text lives on the site.
+This repository holds feedback only. The research text and the site's code live elsewhere.
+
+You need a free GitHub account to open an issue here.
 
 ## How to comment
 
@@ -13,7 +16,18 @@ This repository holds comments only. The research text lives on the site.
 
 Comments are public. The form asks how you want to be credited: by name, by organisation only, or not at all.
 
-## How comments are handled
+## Site feedback
+
+- **Add or claim a listing:** ask for an organization or product to be added to the directory, or tell us a listing
+  is yours. Labelled `site:listing`.
+- **Correct a listing or page:** a fact is wrong, out of date or missing a source. Every listing has a
+  **Suggest an edit** link that fills in the page for you. Labelled `site:correction`.
+- **Report a site problem:** a broken link, an accessibility barrier or a page that doesn't work. Labelled `site:issue`.
+- **Propose a change to the hub:** a new guide, pattern, directory rule or sandbox fixture. Labelled `proposal`.
+
+Each fact on a listing needs a public source. Listings are free, with no paid placement or ranking.
+
+## How research comments are handled
 
 The research is reviewed in numbered rounds. See [how review works](https://open-finance.ca/research/review/).
 

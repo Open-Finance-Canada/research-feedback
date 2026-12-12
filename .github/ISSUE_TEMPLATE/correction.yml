@@ -1,0 +1,40 @@
+name: Correct a listing or page
+description: Tell us a fact on open-finance.ca is wrong, out of date or missing a source.
+title: "[Correction] "
+labels: ["site:correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking the facts on [open-finance.ca](https://open-finance.ca/).
+        The link on each listing fills in the page for you. Corrections are public.
+        For a research paper, use its **Comment on this paper** link instead, so the comment joins its review round.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The open-finance.ca page with the problem.
+      placeholder: https://open-finance.ca/ecosystem/organizations/example/
+    validations:
+      required: true
+  - type: input
+    id: listing
+    attributes:
+      label: Listing ID
+      description: Filled in by the link on a listing. Leave as it is.
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the text you mean, and say what it should say instead.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Public links that support the correction, with dates where you have them.
+    validations:
+      required: true
