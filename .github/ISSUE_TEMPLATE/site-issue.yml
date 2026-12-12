@@ -1,0 +1,36 @@
+name: Report a site problem
+description: A broken link, a page that doesn't work, an accessibility barrier or anything else wrong with open-finance.ca.
+title: "[Site] "
+labels: ["site:issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem with [open-finance.ca](https://open-finance.ca/). Reports are public.
+        Don't include secrets, credentials or customer data.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page with the problem.
+      placeholder: https://open-finance.ca/developers/
+    validations:
+      required: true
+  - type: dropdown
+    id: problem-type
+    attributes:
+      label: Type of problem
+      options:
+        - Broken link or missing page
+        - Accessibility barrier
+        - Search doesn't find something
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw. Your browser and device help for display problems.
+    validations:
+      required: true

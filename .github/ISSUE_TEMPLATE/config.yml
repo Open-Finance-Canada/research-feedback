@@ -6,3 +6,6 @@ contact_links:
   - name: How review works
     url: https://open-finance.ca/research/review/
     about: Review rounds, labels and how a comment becomes a change.
+  - name: Browse the directory
+    url: https://open-finance.ca/ecosystem/organizations/
+    about: Every listing has a link to suggest an edit or claim it.

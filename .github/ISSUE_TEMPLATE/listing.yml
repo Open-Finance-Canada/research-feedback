@@ -1,0 +1,67 @@
+name: Add or claim a listing
+description: Ask for an organization or product to be added to the open-finance.ca directory, or tell us a listing is yours.
+title: "[Listing] "
+labels: ["site:listing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep the [open-finance.ca](https://open-finance.ca/ecosystem/organizations/) directory accurate.
+        Listings are free and there is no paid placement or ranking. Every fact on a listing needs a public source.
+        Requests are public. Don't include secrets, credentials or customer data.
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Add an organization
+        - Add a product
+        - Claim a listing (it's my organization)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Organization or product name
+      placeholder: Example Credit Union
+    validations:
+      required: true
+  - type: input
+    id: listing
+    attributes:
+      label: Listing page
+      description: For a claim, the open-finance.ca page of the listing. Leave empty for a new listing.
+      placeholder: https://open-finance.ca/ecosystem/organizations/example/
+    validations:
+      required: false
+  - type: input
+    id: website
+    attributes:
+      label: Official website
+      placeholder: https://example.ca
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should the listing say?
+      description: Type of organization or product, what it does in Canadian open finance, and anything you'd like corrected.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Public links that support each fact, with dates where you have them.
+    validations:
+      required: true
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the organization
+      options:
+        - I work there
+        - I advise or supply them
+        - No relationship
+    validations:
+      required: true

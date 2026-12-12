@@ -1,0 +1,38 @@
+name: Propose a change to the hub
+description: Suggest a new guide, pattern, directory rule or sandbox fixture for open-finance.ca.
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are about the hub's own content: guides, patterns, directory rules and the illustrative sandbox.
+        They are not FDX Canada Council or government decisions. See [proposals](https://open-finance.ca/community/proposals/).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or hard for Canadian data providers, data recipients or readers of the hub?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The change you suggest. Phase 1 is read-only data sharing unless you say otherwise.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What else you considered.
+    validations:
+      required: false
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Who benefits, and what could go wrong.
+    validations:
+      required: false
