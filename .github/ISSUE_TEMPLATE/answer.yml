@@ -1,0 +1,50 @@
+name: Answer a research question
+description: Answer one of the numbered questions the research asks, such as R1-Q2.
+title: "[R1-Q1] "
+labels: ["answer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every question is listed at [open-finance.ca/research/questions](https://open-finance.ca/research/questions/).
+        The link next to each question fills in its ID for you. Answers are public.
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      description: The question ID, for example R1-Q2.
+      placeholder: R1-Q2
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: Your answer
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Your reasoning
+      description: Why, and from what experience or evidence. Links to sources help.
+    validations:
+      required: false
+  - type: dropdown
+    id: credit
+    attributes:
+      label: How should we credit you in the response?
+      description: Responses are published on open-finance.ca after the round closes.
+      options:
+        - Don't name me
+        - By my organisation only
+        - By my name
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: Review round
+      description: Filled in by the link on the site while a round is open. Leave as it is.
+      placeholder: R1-1
+    validations:
+      required: false

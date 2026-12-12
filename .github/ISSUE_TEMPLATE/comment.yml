@@ -1,0 +1,78 @@
+name: Comment on a paper
+description: Challenge a finding, correct a fact, add a source or ask for new work on a research paper.
+title: "[R1.3] "
+labels: ["comment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing the research on [open-finance.ca/research](https://open-finance.ca/research/).
+        The link on each paper fills in the paper, version and section for you. Comments are public.
+  - type: input
+    id: paper
+    attributes:
+      label: Paper
+      description: The paper ID, for example R1.3.
+      placeholder: R1.3
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version you read, for example 0.1. It is shown under the paper's title.
+      placeholder: "0.1"
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: The section heading your comment is about. Leave empty for the whole paper.
+      placeholder: 4. Job by job
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of comment
+      options:
+        - Challenge (I disagree with a finding)
+        - Correction (a fact is wrong)
+        - Source (new or better evidence)
+        - Scope (please cover something new)
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: Your comment
+      description: What should change, and why. Quote the text you mean if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to sources that support your comment, with dates where you have them.
+    validations:
+      required: false
+  - type: dropdown
+    id: credit
+    attributes:
+      label: How should we credit you in the response?
+      description: Responses are published on open-finance.ca after the round closes.
+      options:
+        - Don't name me
+        - By my organisation only
+        - By my name
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: Review round
+      description: Filled in by the link on the paper while a round is open. Leave as it is.
+      placeholder: R1-1
+    validations:
+      required: false

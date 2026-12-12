@@ -1,0 +1,51 @@
+# Labels each comment and answer from its issue form, so it can be traced:
+# study:R1, paper:R1.3, question:R1-Q2, round:R1-1 and kind:challenge ...
+# Only values that match the ID formats are used; anything else is ignored.
+name: Label from form
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || ''
+            // Issue forms render each field as "### Label" followed by the value.
+            const field = (label) => {
+              const m = body.match(new RegExp(`###\\s+${label}\\s*\\n+([^\\n]*)`))
+              const v = m ? m[1].trim() : ''
+              return v === '_No response_' ? '' : v
+            }
+            const labels = new Set()
+            const paper = field('Paper')
+            if (/^R\d+\.\d+$/.test(paper)) {
+              labels.add(`paper:${paper}`)
+              labels.add(`study:${paper.split('.')[0]}`)
+            }
+            const question = field('Question')
+            if (/^R\d+-Q\d+$/.test(question)) {
+              labels.add(`question:${question}`)
+              labels.add(`study:${question.split('-')[0]}`)
+              labels.add('kind:answer')
+            }
+            const round = field('Review round')
+            if (/^R\d+-\d+$/.test(round)) labels.add(`round:${round}`)
+            const kinds = { Challenge: 'challenge', Correction: 'correction', Source: 'source', Scope: 'scope' }
+            const kind = field('Type of comment').split(' ')[0]
+            if (kinds[kind]) labels.add(`kind:${kinds[kind]}`)
+            if (labels.size) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.issue.number,
+                labels: [...labels],
+              })
+            }
