@@ -1,0 +1,64 @@
+name: Add to the showcase
+description: Share a use case, product, open-source tool or pilot built in Canada on open banking data.
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [showcase](https://open-finance.ca/community/showcase/) lists work built in Canada on consumer-driven banking.
+        Listing is free, and nobody can pay for a place or a better position. Entries are checked against the public link you give.
+        Do not claim a firm is live, certified or accredited unless a public source says so.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The product, project or use case.
+    validations:
+      required: true
+  - type: input
+    id: builder
+    attributes:
+      label: Who built it
+      description: Organization or person, and where in Canada.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Product or service
+        - Open-source tool
+        - Pilot or proof of concept
+        - Use case or case study
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: Two or three sentences in plain words. Who uses it, and what problem it solves.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Public link
+      description: A page where anyone can check what you describe.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and standards used
+      description: For example, FDX API version, the data types it reads, or the sandbox. Phase 1 is read-only.
+    validations:
+      required: false
+  - type: checkboxes
+    id: relationship
+    attributes:
+      label: Your relationship to it
+      options:
+        - label: I built it or work for the organization that did
+        - label: I use it or know of it
